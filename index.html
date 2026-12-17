@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER ARCHIVE — 跨媒介设计灵感库与情绪版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=JetBrains+Mono:wght@400&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EF;
+      --surface: #FBF9F5;
+      --ink: #1A1917;
+      --ink-secondary: #5C5750;
+      --ink-muted: #8C857B;
+      --rule: rgba(26, 25, 23, 0.11);
+      --rule-strong: rgba(26, 25, 23, 0.25);
+      --accent: #1A1917;
+      --overlay: rgba(20, 19, 17, 0.86);
+      --font-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "Hiragino Mincho ProN", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans", "Helvetica Neue", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", ui-monospace, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[data-theme="dark"] {
+      --bg: #111110;
+      --surface: #181715;
+      --ink: #EAE6DE;
+      --ink-secondary: #ACA59B;
+      --ink-muted: #756F66;
+      --rule: rgba(234, 230, 222, 0.11);
+      --rule-strong: rgba(234, 230, 222, 0.28);
+      --accent: #EAE6DE;
+      --overlay: rgba(8, 8, 7, 0.92);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.3s var(--ease), color 0.3s var(--ease);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+    img { display: block; max-width: 100%; }
+
+    .wrap {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 3.6vw, 52px) 96px;
+    }
+
+    /* Quiet Masthead */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      padding: 18px 0 15px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      font-size: 12px;
+      padding: 5px 12px;
+      border: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      transition: all 0.2s var(--ease);
+      letter-spacing: 0.04em;
+    }
+
+    .btn:hover {
+      border-color: var(--rule-strong);
+      color: var(--ink);
+    }
+
+    .btn.solid {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn.solid:hover { opacity: 0.86; }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 20px 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .tab {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding-bottom: 4px;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s var(--ease);
+      letter-spacing: 0.04em;
+    }
+
+    .tab:hover { color: var(--ink); }
+    .tab.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+      font-weight: 500;
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Natural-Aspect Masonry Moodboard */
+    .masonry {
+      column-count: 3;
+      column-gap: 32px;
+    }
+
+    .masonry.dense {
+      column-count: 4;
+      column-gap: 22px;
+    }
+
+    @media (max-width: 1100px) {
+      .masonry { column-count: 2; column-gap: 26px; }
+      .masonry.dense { column-count: 3; }
+    }
+
+    @media (max-width: 680px) {
+      .masonry, .masonry.dense { column-count: 1; }
+    }
+
+    .work {
+      break-inside: avoid;
+      margin-bottom: 40px;
+      cursor: pointer;
+    }
+
+    .work-frame {
+      position: relative;
+      background: var(--surface);
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      transition: border-color 0.25s var(--ease);
+    }
+
+    .work:hover .work-frame {
+      border-color: var(--rule-strong);
+    }
+
+    .work-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.65s var(--ease);
+    }
+
+    .work:hover .work-frame img {
+      transform: scale(1.018);
+    }
+
+    /* Minimal Museum Placard Caption */
+    .work-caption {
+      padding-top: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .work-meta-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .work-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .work-creator {
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    /* Fullscreen Lightbox & Quiet Placard */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: var(--overlay);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.75fr);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.26s var(--ease);
+    }
+
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    @media (max-width: 900px) {
+      .lightbox {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr auto;
+      }
+    }
+
+    .lb-stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 4vw, 48px);
+      position: relative;
+      min-height: 0;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 88vh;
+      object-fit: contain;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    }
+
+    .lb-nav {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+    }
+
+    .lb-nav button {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 6px 12px;
+      background: rgba(25, 24, 22, 0.72);
+      color: #F2EFE9;
+      border: 1px solid rgba(242, 239, 233, 0.22);
+      transition: background 0.2s;
+    }
+
+    .lb-nav button:hover { background: rgba(25, 24, 22, 0.95); }
+
+    .lb-panel {
+      background: var(--surface);
+      color: var(--ink);
+      border-left: 1px solid var(--rule);
+      padding: 28px 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+    }
+
+    .lb-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .lb-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    .lb-sub {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+    }
+
+    .lb-note {
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--ink-secondary);
+    }
+
+    .lb-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .memo-input {
+      width: 100%;
+      min-height: 96px;
+      padding: 12px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .memo-input:focus {
+      outline: none;
+      border-color: var(--rule-strong);
+    }
+
+    .source-btn {
+      display: inline-flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 10px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      transition: color 0.2s;
+    }
+    .source-btn:hover { color: var(--ink); }
+
+    /* Add Work Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 15, 14, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s var(--ease);
+      z-index: 95;
+    }
+    .modal-bg.open { opacity: 1; pointer-events: auto; }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -48%);
+      width: min(480px, 92vw);
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      padding: 26px 28px;
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s var(--ease);
+    }
+    .modal.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 13px;
+    }
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+    .field input, .field select, .field textarea {
+      padding: 8px 11px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .colophon {
+      margin-top: 48px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <span class="brand-name" id="brandName">ATELIER ARCHIVE</span>
+        <span class="brand-sub" id="brandSub">ISSUE 01 · 跨媒介设计灵感库与情绪版</span>
+      </div>
+      <div class="actions">
+        <button class="btn" id="densityBtn">疏 / 密</button>
+        <button class="btn" id="themeBtn">纸感 / 暗室</button>
+        <button class="btn solid" id="openAddBtn">+ 收入作品</button>
+      </div>
+    </header>
+
+    <nav class="filter-bar" aria-label="媒介筛选">
+      <div class="tabs" id="catTabs"></div>
+      <div class="meta-right">
+        <span id="countText">10 WORKS</span>
+      </div>
+    </nav>
+
+    <main class="masonry" id="masonry"></main>
+
+    <footer class="colophon">
+      <span>本地原图存档 · ~/DesignMoodboard/</span>
+      <span>直接收藏设计本体 · 点击任意作品查看大图与出处</span>
+    </footer>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lb-stage" id="lbStage">
+      <img id="lbImg" src="" alt="" />
+      <div class="lb-nav">
+        <button id="prevBtn">← 上一件</button>
+        <button id="nextBtn">下一件 →</button>
+      </div>
+    </div>
+    <aside class="lb-panel">
+      <div class="lb-head">
+        <span id="lbMeta">NO. 01 · 建筑</span>
+        <button class="btn" id="closeLbBtn">关闭 Esc</button>
+      </div>
+      <div>
+        <h2 class="lb-title" id="lbTitle"></h2>
+        <div class="lb-sub" id="lbSub"></div>
+      </div>
+      <p class="lb-note" id="lbNote"></p>
+      <a class="source-btn" id="lbSource" href="#" target="_blank" rel="noopener">
+        <span id="lbSourceLabel">原始出处</span>
+        <span>↗</span>
+      </a>
+      <div>
+        <div class="lb-label">我的感受 / 备忘（本地自动保存）</div>
+        <textarea class="memo-input" id="lbMemo" placeholder="记录这件作品打动你的地方..."></textarea>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Add Local Image / Work Modal -->
+  <div class="modal-bg" id="modalBg"></div>
+  <div class="modal" id="addModal" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h2 style="font-family:var(--font-serif);font-size:21px;font-weight:500;">收入一件新作品</h2>
+      <button class="btn" id="closeAddBtn">关闭</button>
+    </div>
+    <form id="addForm">
+      <div class="field">
+        <label>作品图片（选择本地图片，或填图片链接）</label>
+        <input type="file" id="fileInput" accept="image/*" />
+        <input name="imageUrl" placeholder="或者粘贴图片 URL（https://...）" />
+      </div>
+      <div class="field">
+        <label>作品名称</label>
+        <input name="title" required placeholder="例如：直岛 Benesse House / 某期 &Premium 内页" />
+      </div>
+      <div class="field">
+        <label>创作者 / 品牌 / 年份</label>
+        <input name="creator" placeholder="例如：Peter Zumthor / 1996" />
+      </div>
+      <div class="field">
+        <label>媒介形式</label>
+        <select name="medium">
+          <option value="vinyl_poster">唱片与先锋海报</option>
+          <option value="ceramics">陶艺作品</option>
+          <option value="craft">文创设计</option>
+          <option value="bauhaus">包豪斯艺术与室内</option>
+          <option value="cafe">咖啡馆与品牌</option>
+          <option value="illustration">插画与周边</option>
+          <option value="digital">创意网页与杂志</option>
+          <option value="architecture">建筑</option>
+          <option value="interior">室内与空间</option>
+          <option value="installation">装置与摄影</option>
+          <option value="print">平面与出版</option>
+          <option value="object">工业与器物</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>简短备注（可选）</label>
+        <textarea name="note" rows="2" placeholder="一句话记下想收藏它的理由"></textarea>
+      </div>
+      <div class="field">
+        <label>原出处链接（可选）</label>
+        <input name="sourceUrl" placeholder="https://..." />
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+        <button type="submit" class="btn solid">加入情绪版</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="./data.js"></script>
+  <script>
+    (function () {
+      const THEME_KEY = "atelier_archive_theme_v2";
+      const MEMO_KEY = "atelier_archive_memos_v2";
+      const CUSTOM_KEY = "atelier_archive_custom_v2";
+
+      const data = window.MOODBOARD_DATA || { meta: {}, categories: [], items: [] };
+      let activeCat = "all";
+      let visibleItems = [];
+      let currentIdx = -1;
+
+      document.documentElement.setAttribute("data-theme", localStorage.getItem(THEME_KEY) || "paper");
+
+      if (data.meta) {
+        document.getElementById("brandName").textContent = data.meta.title || "ATELIER ARCHIVE";
+        document.getElementById("brandSub").textContent = `${data.meta.currentIssue || "ISSUE 01"} · ${data.meta.subtitle || ""}`;
+      }
+
+      function getMemos() {
+        try { return JSON.parse(localStorage.getItem(MEMO_KEY) || "{}"); } catch { return {}; }
+      }
+      function saveMemo(id, val) {
+        const m = getMemos();
+        m[id] = val;
+        localStorage.setItem(MEMO_KEY, JSON.stringify(m));
+      }
+      function getCustom() {
+        try { return JSON.parse(localStorage.getItem(CUSTOM_KEY) || "[]"); } catch { return []; }
+      }
+      function getAll() {
+        return [...getCustom(), ...data.items];
+      }
+
+      // Render Category Tabs
+      const tabsEl = document.getElementById("catTabs");
+      (data.categories || []).forEach(c => {
+        const b = document.createElement("button");
+        b.className = "tab" + (c.id === "all" ? " active" : "");
+        b.textContent = c.label;
+        b.dataset.id = c.id;
+        b.addEventListener("click", () => {
+          activeCat = c.id;
+          tabsEl.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t === b));
+          render();
+        });
+        tabsEl.appendChild(b);
+      });
+
+      function render() {
+        const all = getAll();
+        visibleItems = activeCat === "all" ? all : all.filter(i => i.medium === activeCat);
+        document.getElementById("countText").textContent =
+          `${String(visibleItems.length).padStart(2, "0")} / ${String(all.length).padStart(2, "0")} WORKS`;
+
+        const board = document.getElementById("masonry");
+        board.innerHTML = "";
+
+        visibleItems.forEach((item, idx) => {
+          const el = document.createElement("article");
+          el.className = "work";
+          el.innerHTML = `
+            <div class="work-frame">
+              <img src="${item.image}" alt="${item.title}" loading="lazy" />
+            </div>
+            <div class="work-caption">
+              <div class="work-meta-line">
+                <span>${String(idx + 1).padStart(2, "0")} · ${item.mediumLabel || ""}</span>
+                <span>${item.yearPlace || ""}</span>
+              </div>
+              <h2 class="work-title">${item.title}</h2>
+              <div class="work-creator">${item.creator || ""}</div>
+            </div>
+          `;
+          el.addEventListener("click", () => openLightbox(idx));
+          board.appendChild(el);
+        });
+      }
+
+      // Lightbox
+      const lb = document.getElementById("lightbox");
+      const lbMemo = document.getElementById("lbMemo");
+
+      function openLightbox(idx) {
+        if (idx < 0 || idx >= visibleItems.length) return;
+        currentIdx = idx;
+        const item = visibleItems[idx];
+        document.getElementById("lbImg").src = item.image;
+        document.getElementById("lbImg").alt = item.title;
+        document.getElementById("lbMeta").textContent =
+          `${String(idx + 1).padStart(2, "0")} / ${String(visibleItems.length).padStart(2, "0")} · ${item.mediumLabel || ""}`;
+        document.getElementById("lbTitle").textContent = item.title;
+        document.getElementById("lbSub").textContent = [item.creator, item.yearPlace].filter(Boolean).join(" · ");
+        document.getElementById("lbNote").textContent = item.note || "";
+
+        const srcEl = document.getElementById("lbSource");
+        if (item.sourceUrl) {
+          srcEl.style.display = "inline-flex";
+          srcEl.href = item.sourceUrl;
+          document.getElementById("lbSourceLabel").textContent = item.sourceLabel || item.sourceUrl;
+        } else {
+          srcEl.style.display = "none";
+        }
+
+        const memos = getMemos();
+        lbMemo.value = memos[item.id] || "";
+        lbMemo.oninput = () => saveMemo(item.id, lbMemo.value);
+
+        lb.classList.add("open");
+        lb.setAttribute("aria-hidden", "false");
+      }
+
+      function closeLightbox() {
+        lb.classList.remove("open");
+        lb.setAttribute("aria-hidden", "true");
+        currentIdx = -1;
+      }
+
+      document.getElementById("closeLbBtn").addEventListener("click", closeLightbox);
+      document.getElementById("lbStage").addEventListener("click", (e) => {
+        if (e.target.id === "lbStage") closeLightbox();
+      });
+      document.getElementById("prevBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (visibleItems.length) openLightbox((currentIdx - 1 + visibleItems.length) % visibleItems.length);
+      });
+      document.getElementById("nextBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (visibleItems.length) openLightbox((currentIdx + 1) % visibleItems.length);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeLightbox(); closeAddModal(); }
+        if (currentIdx !== -1 && document.activeElement !== lbMemo) {
+          if (e.key === "ArrowLeft") openLightbox((currentIdx - 1 + visibleItems.length) % visibleItems.length);
+          if (e.key === "ArrowRight") openLightbox((currentIdx + 1) % visibleItems.length);
+        }
+      });
+
+      // Theme & Density
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const next = document.documentElement.getAttribute("data-theme") === "dark" ? "paper" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem(THEME_KEY, next);
+      });
+
+      document.getElementById("densityBtn").addEventListener("click", () => {
+        document.getElementById("masonry").classList.toggle("dense");
+      });
+
+      // Add Modal (supports local file upload as base64 or URL)
+      const modal = document.getElementById("addModal");
+      const modalBg = document.getElementById("modalBg");
+      const mediumLabels = {
+        vinyl_poster: "唱片与先锋海报", ceramics: "陶艺作品", craft: "文创设计",
+        bauhaus: "包豪斯艺术与室内", cafe: "咖啡馆与品牌", illustration: "插画与周边",
+        digital: "创意网页与杂志", architecture: "建筑", interior: "室内与空间",
+        installation: "装置与摄影", print: "平面与出版", object: "工业与器物"
+      };
+
+      function openAddModal() {
+        modal.classList.add("open");
+        modalBg.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+      }
+      function closeAddModal() {
+        modal.classList.remove("open");
+        modalBg.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      document.getElementById("openAddBtn").addEventListener("click", openAddModal);
+      document.getElementById("closeAddBtn").addEventListener("click", closeAddModal);
+      modalBg.addEventListener("click", closeAddModal);
+
+      document.getElementById("addForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const file = document.getElementById("fileInput").files[0];
+        const urlVal = (fd.get("imageUrl") || "").trim();
+
+        const finalize = (imgSrc) => {
+          if (!imgSrc) return;
+          const m = fd.get("medium");
+          const item = {
+            id: "custom-" + Date.now(),
+            issue: "ME",
+            medium: m,
+            mediumLabel: mediumLabels[m] || "其他",
+            title: fd.get("title").trim(),
+            creator: (fd.get("creator") || "").trim(),
+            yearPlace: "个人收录",
+            image: imgSrc,
+            note: (fd.get("note") || "").trim(),
+            sourceLabel: (fd.get("sourceUrl") || "").trim(),
+            sourceUrl: (fd.get("sourceUrl") || "").trim()
+          };
+          const list = getCustom();
+          list.unshift(item);
+          localStorage.setItem(CUSTOM_KEY, JSON.stringify(list));
+          e.target.reset();
+          closeAddModal();
+          render();
+        };
+
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = () => finalize(reader.result);
+          reader.readAsDataURL(file);
+        } else if (urlVal) {
+          finalize(urlVal);
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
