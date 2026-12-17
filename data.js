@@ -6,12 +6,13 @@ window.MOODBOARD_DATA = {
   meta: {
     title: "ATELIER ARCHIVE",
     subtitle: "跨媒介设计灵感库与情绪版",
-    currentIssue: "ISSUE 03",
+    currentIssue: "ISSUE 04",
     updatedAt: "2026.12.11",
-    ethos: "唱片与先锋海报 · 陶艺 · 文创 · 包豪斯 · 咖啡馆 · 插画周边 · 创意网页 · 建筑与室内"
+    ethos: "大师字体设计 · 唱片与先锋海报 · 陶艺 · 文创 · 包豪斯 · 咖啡馆 · 插画周边 · 创意网页 · 建筑与室内"
   },
   categories: [
     { id: "all", label: "全部" },
+    { id: "typeface", label: "字体设计" },
     { id: "vinyl_poster", label: "唱片与先锋海报" },
     { id: "ceramics", label: "陶艺作品" },
     { id: "craft", label: "文创设计" },
@@ -26,6 +27,99 @@ window.MOODBOARD_DATA = {
     { id: "object", label: "工业与器物" }
   ],
   items: [
+    // ===== ISSUE 04：大师级西文与日文 CJK 字体设计 =====
+    {
+      id: "32-axis-font-bilingual",
+      issue: "04",
+      medium: "typeface",
+      mediumLabel: "字体设计",
+      title: "AXIS Font 和文 × 欧文原版字体标本",
+      creator: "铃木功 Isao Suzuki / Type Project",
+      yearPlace: "东京 · 现代日文无衬线经典",
+      image: "./assets/type_axis_raw_1.png",
+      note: "原为日本顶级设计杂志《AXIS》定制、后长期代表苹果日本与当代东京视觉气质的标杆无衬线体：克制的字面率让白地自由呼吸，和欧混排高度协调。",
+      sourceLabel: "Type Project — AXIS Font",
+      sourceUrl: "https://typeproject.com/fonts/axisfont"
+    },
+    {
+      id: "33-tp-mincho-light",
+      issue: "04",
+      medium: "typeface",
+      mediumLabel: "字体设计",
+      title: "TP 明朝（Memory of Light）三阶对比度标本",
+      creator: "Type Project",
+      yearPlace: "东京 · 当代日文编辑明朝体",
+      image: "./assets/type_tpmincho_1.png",
+      note: "以「光」字三阶笔画反差重现金属活字的微弱光辉，同时保留数字屏幕与现代印刷的利落造形，配以同源气质的过渡衬线西文。",
+      sourceLabel: "Type Project — TP Mincho",
+      sourceUrl: "https://typeproject.com/fonts/tpmincho"
+    },
+    {
+      id: "34-frutiger-univers-63",
+      issue: "04",
+      medium: "typeface",
+      mediumLabel: "字体设计",
+      title: "Univers No. 63 原版铅活字凸版标本",
+      creator: "Adrian Frutiger（Adcraft Typographers 印样）",
+      yearPlace: "1957 瑞士设计 / 纽约活字打样",
+      image: "./assets/type_univers.jpg",
+      note: "20 世纪最伟大的系统化无衬线大师 Adrian Frutiger 里程碑之作：首创以二维数字矩阵统一字重与字宽，宽体超椭圆曲线充满建筑张力。",
+      sourceLabel: "Wikimedia Commons — Univers 63 Specimen",
+      sourceUrl: "https://commons.wikimedia.org/wiki/Category:Univers_(typeface)"
+    },
+    {
+      id: "35-grilli-gt-alpina",
+      issue: "04",
+      medium: "typeface",
+      mediumLabel: "字体设计",
+      title: "GT Alpina 当代瑞士编辑衬线体",
+      creator: "Reto Moser / Grilli Type",
+      yearPlace: "2020 · 瑞士苏黎世",
+      image: "./assets/type_gt_alpina.jpg",
+      note: "历时八年打磨的 70 款字型超级衬线家族：将古典书籍的灵动斜体与当代瑞士功能主义的稳健结构融于一身，兼具先锋张力与实用耐读性。",
+      sourceLabel: "Grilli Type — GT Alpina",
+      sourceUrl: "https://www.gt-alpina.com/"
+    },
+    {
+      id: "36-swiss-typefaces-suisse",
+      issue: "04",
+      medium: "typeface",
+      mediumLabel: "字体设计",
+      title: "Suisse 瑞士新无衬线超级家族",
+      creator: "Swiss Typefaces",
+      yearPlace: "瑞士 · 6 大子家族 61 款字型",
+      image: "./assets/type_suisse.jpg",
+      note: "Aesop 等众多高审美品牌的御用无衬线体系：承袭瑞士国际主义实用骨架，但切口更锐利、屏幕与印刷表现皆极度冷静精准。",
+      sourceLabel: "Swiss Typefaces — Suisse",
+      sourceUrl: "https://www.swisstypefaces.com/fonts/suisse/"
+    },
+    {
+      id: "37-morisawa-shuuei5",
+      issue: "04",
+      medium: "typeface",
+      mediumLabel: "字体设计",
+      title: "秀英5号（Shuuei5 Heavy）明朝假名标本",
+      creator: "森泽 Morisawa（源自百年秀英舍活字）",
+      yearPlace: "日本 · 传统文学明朝源流",
+      image: "./assets/type_shuuei5.jpg",
+      note: "源自日本近代明朝两大源流之一「秀英舍」的五号铅活字假名，粗细对比鲜明、鳞角锐利而柔韧，搭配リュウミン汉字尽显纸本温润怀旧气韵。",
+      sourceLabel: "Morisawa Fonts — Shuuei5 Heavy",
+      sourceUrl: "https://en.morisawa.co.jp/fonts/specimen/2588"
+    },
+    {
+      id: "38-axis-font-width-system",
+      issue: "04",
+      medium: "typeface",
+      mediumLabel: "字体设计",
+      title: "AXIS Font 汉字 / 假名 / 拉丁三语光学长体比例",
+      creator: "Type Project",
+      yearPlace: "东京 · CJK 光学字幅工程",
+      image: "./assets/type_axis_feature2_ja.png",
+      note: "绝非机械压扁，而是分别针对高密度汉字（100/80/60）与假名、拉丁字母（100/76/50）独立重绘光学字幅，保持恒定笔画灰度的顶级 CJK 字体工艺。",
+      sourceLabel: "Type Project — AXIS Font Features",
+      sourceUrl: "https://typeproject.com/fonts/axisfont"
+    },
+
     // ===== ISSUE 03：摇滚/先锋唱片封面与电影海报 / 陶艺作品 / 文创设计 =====
     {
       id: "21-rodchenko-klop-1929",
