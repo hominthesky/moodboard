@@ -6,7 +6,7 @@ window.MOODBOARD_DATA = {
   meta: {
     title: "ATELIER ARCHIVE",
     subtitle: "跨媒介设计灵感库与情绪版",
-    currentIssue: "ISSUE 04",
+    currentIssue: "ISSUE 05",
     updatedAt: "2026.12.25",
     ethos: "大师字体设计 · 唱片与先锋海报 · 陶艺 · 文创 · 包豪斯 · 咖啡馆 · 插画周边 · 创意网页 · 建筑与室内"
   },
@@ -27,6 +27,72 @@ window.MOODBOARD_DATA = {
     { id: "object", label: "工业与器物" }
   ],
   items: [
+    // ===== ISSUE 05（2026.12.25 Daily）：构成主义平面 / 新客观主义摄影 / 摇滚先锋黑胶 / 杂志与视觉平台 =====
+    {
+      id: "44-lissitzky-red-wedge",
+      issue: "05",
+      medium: "bauhaus",
+      mediumLabel: "包豪斯艺术与室内",
+      title: "《以红楔打击白军》（Beat the Whites with the Red Wedge）",
+      creator: "El Lissitzky（埃尔·利西茨基）",
+      yearPlace: "1919 · 构成主义 / 至上主义平面里程碑",
+      image: "./assets/art_lissitzky.jpg",
+      note: "现代平面设计的源头之一：红楔刺入白圆、斜线劈开黑白底场，文字化作几何动力学的一部分，直接深刻塑造了包豪斯与瑞士国际主义平面语言。",
+      sourceLabel: "Wikimedia Commons — Beat the Whites with the Red Wedge (1919)",
+      sourceUrl: "https://commons.wikimedia.org/wiki/Category:Beat_the_Whites_with_the_Red_Wedge"
+    },
+    {
+      id: "43-blossfeldt-adiantum",
+      issue: "05",
+      medium: "installation",
+      mediumLabel: "装置与摄影",
+      title: "《铁线蕨幼叶（Adiantum pedatum）》微距摄影版画",
+      creator: "Karl Blossfeldt（卡尔·布洛斯菲尔特）",
+      yearPlace: "1928 · 柏林（《艺术的自然形态》/ 魏玛新客观主义）",
+      image: "./assets/photo_blossfeldt_plate.jpg",
+      note: "与包豪斯同期的德国新客观主义杰作：脱离环境语境的极致黑白微距将纤细蕨芽放大成铸铁建筑构件般的雕塑线条，冷静克制而充满秩序美。",
+      sourceLabel: "Wikimedia Commons — Photographs by Karl Blossfeldt",
+      sourceUrl: "https://commons.wikimedia.org/wiki/Category:Photographs_by_Karl_Blossfeldt"
+    },
+    {
+      id: "42-bernstein-prison-redux",
+      issue: "05",
+      medium: "vinyl_poster",
+      mediumLabel: "唱片与先锋海报",
+      title: "Steven Jesse Bernstein & Steve Fisk《Prison (Redux)》黑胶封面",
+      creator: "Sub Pop Records（SP1758）",
+      yearPlace: "西雅图 · 地下摇滚 / 文学后朋克黑胶",
+      image: "./assets/vinyl_prison_redux.jpg",
+      note: "高反差黑白人物近景被一道竖切亮缝与深铁锈棕阴影硬朗劈开，左侧竖排古典小写衬线与右下极窄粗无衬线碰撞出极具压迫感与文学张力的黑胶美学。",
+      sourceLabel: "Sub Pop Records — Discography",
+      sourceUrl: "https://www.subpop.com/releases"
+    },
+    {
+      id: "41-kinfolk-issue-62",
+      issue: "05",
+      medium: "digital",
+      mediumLabel: "创意网页与杂志",
+      title: "Kinfolk Issue 62《The Craft Issue》官网首屏",
+      creator: "Kinfolk Magazine",
+      yearPlace: "哥本哈根 · 独立杂志与数字编辑",
+      image: "./assets/mag_kinfolk.jpg",
+      note: "近八成纯白留白烘托原石大理石与粗针织毛衣封面，高反差大号衬线期号与底部极轻的「Buy | Read」形成画廊级的数字杂志阅读仪式感。",
+      sourceLabel: "Kinfolk Official Site",
+      sourceUrl: "https://www.kinfolk.com/"
+    },
+    {
+      id: "40-cosmos-web",
+      issue: "05",
+      medium: "digital",
+      mediumLabel: "创意网页与杂志",
+      title: "Cosmos 视觉策展平台官网",
+      creator: "Cosmos",
+      yearPlace: "2026 · 极简创意产品网页",
+      image: "./assets/web_cosmos.jpg",
+      note: "暖白画纸底色配紧凑厚重无衬线标题与克制双层胶囊搜索栏，克制单色界面中只留一枚微彩点阵图标，呈现当代高审美工具产品的呼吸感。",
+      sourceLabel: "Cosmos Official Site",
+      sourceUrl: "https://www.cosmos.so/"
+    },
     {
       id: "39-doordash-design-studio",
       issue: "04",
