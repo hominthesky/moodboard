@@ -7,7 +7,7 @@ window.MOODBOARD_DATA = {
     title: "ATELIER ARCHIVE",
     subtitle: "跨媒介设计灵感库与情绪版",
     currentIssue: "ISSUE 04",
-    updatedAt: "2026.12.11",
+    updatedAt: "2026.12.25",
     ethos: "大师字体设计 · 唱片与先锋海报 · 陶艺 · 文创 · 包豪斯 · 咖啡馆 · 插画周边 · 创意网页 · 建筑与室内"
   },
   categories: [
@@ -27,6 +27,19 @@ window.MOODBOARD_DATA = {
     { id: "object", label: "工业与器物" }
   ],
   items: [
+    {
+      id: "39-doordash-design-studio",
+      issue: "04",
+      medium: "digital",
+      mediumLabel: "创意网页与杂志",
+      title: "DoorDash Design Studio 官网（Many Brands, One Studio）",
+      creator: "DoorDash Design Studio（DoorDash / Wolt / Deliveroo）",
+      yearPlace: "2026 · 品牌与创意交互官网",
+      image: "./assets/web_doordash_studio.jpg",
+      note: "把实体外卖纸袋与日用器物摄影直接嵌入巨幅「Studio」文字前后层次，顶部叠加 DoorDash / Wolt / Deliveroo 三枚实体贴纸标，将消费级配送品牌做出极富触感与杂志封面的创意交互质感。",
+      sourceLabel: "DoorDash Design Studio",
+      sourceUrl: "https://design.doordash.com/"
+    },
     // ===== ISSUE 04：大师级西文与日文 CJK 字体设计 =====
     {
       id: "32-axis-font-bilingual",
